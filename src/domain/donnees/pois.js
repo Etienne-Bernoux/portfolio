@@ -3,7 +3,7 @@ export const POIS = Object.freeze([
   {
     id: 'jardiland', zone: 'code', top: 15, left: 12,
     name: { fr: 'Jardiland · Gammvert', en: 'Jardiland · Gammvert' },
-    ctx: { fr: 'invivo · 2021—now', en: 'invivo · 2021—now' },
+    ctx: { fr: 'invivo digital factory · 2021—now', en: 'invivo digital factory · 2021—now' },
     desc: { fr: 'E-commerce multi-enseignes. Paiement, logistique, intégration SAP.', en: 'Multi-brand e-commerce. Payment, logistics, SAP integration.' },
     color: '#22d3ee', link: '', img: '',
     tip: { fr: 'Jardiland', en: 'Jardiland' },
@@ -25,10 +25,18 @@ export const POIS = Object.freeze([
     tip: { fr: 'Idle Crusade', en: 'Idle Crusade' },
   },
   {
+    id: 'carillon', zone: 'code', top: 33, left: 21,
+    name: { fr: 'Carillon', en: 'Carillon' },
+    ctx: { fr: 'typescript · vite · 2026', en: 'typescript · vite · 2026' },
+    desc: { fr: 'Bac à sable musical : on dessine des barres, on lâche des billes, chaque rebond joue une note. La géométrie accorde l’instrument, et la scène entière tient dans son URL.', en: 'A musical sandbox: draw bars, drop marbles, every bounce plays a note. Geometry tunes the instrument, and the whole scene fits in its URL.' },
+    color: '#22d3ee', link: 'https://etienne-bernoux.github.io/carillon/', img: '',
+    tip: { fr: 'Carillon', en: 'Carillon' },
+  },
+  {
     id: 'aladin', zone: 'code', top: 27, left: 9,
     name: { fr: 'Aladin.farm · Farmi', en: 'Aladin.farm · Farmi' },
-    ctx: { fr: 'invivo + octo · 2018—now', en: 'invivo + octo · 2018—now' },
-    desc: { fr: 'Plateforme B2Ag pour le monde agricole. Du développement initial au pilotage.', en: 'B2Ag platform for agriculture. From initial development to technical leadership.' },
+    ctx: { fr: 'invivo digital factory · 2018—now', en: 'invivo digital factory · 2018—now' },
+    desc: { fr: 'Plateforme B2Ag pour le monde agricole. D’abord comme consultant, puis en interne : du développement initial au pilotage.', en: 'B2Ag platform for agriculture. First as a consultant, then in-house: from initial development to technical leadership.' },
     color: '#22d3ee', link: '', img: '',
     tip: { fr: 'Aladin.farm', en: 'Aladin.farm' },
   },
@@ -72,6 +80,14 @@ export const POIS = Object.freeze([
     color: '#22d3ee', link: '', img: '',
     tip: { fr: 'Second cerveau', en: 'Second brain' },
   },
+  {
+    id: 'mychess', zone: 'code', top: 44, left: 22,
+    name: { fr: 'myChess', en: 'myChess' },
+    ctx: { fr: 'typescript · pwa · 2026', en: 'typescript · pwa · 2026' },
+    desc: { fr: 'Pendule d’échecs posée à plat entre les deux joueurs, hors ligne sur le téléphone. Le temps n’y est jamais décrémenté : il se recalcule depuis un journal de coups horodatés, pour qu’aucun drapeau ne tombe à tort.', en: 'A chess clock lying flat between the two players, offline on the phone. Time is never decremented: it is recomputed from a log of timestamped moves, so no flag ever falls by mistake.' },
+    color: '#22d3ee', link: 'https://etienne-bernoux.github.io/my-chess/', img: '',
+    tip: { fr: 'myChess', en: 'myChess' },
+  },
 
   // ── SPATIAL ──
   {
@@ -89,6 +105,14 @@ export const POIS = Object.freeze([
     desc: { fr: 'Conception d’un drone sur 2 ans. Chef de projet, ECE Inov-Award.', en: 'Drone built over 2 years. Project lead, ECE Inov-Award.' },
     color: '#a78bfa', link: '', img: '',
     tip: { fr: 'Drone ECE', en: 'ECE Drone' },
+  },
+  {
+    id: 'questiondedieu', zone: 'spatial', top: 36, left: 64,
+    name: { fr: 'Question de Dieu', en: 'Question de Dieu' },
+    ctx: { fr: 'agents · philosophie · 2026', en: 'agents · philosophy · 2026' },
+    desc: { fr: 'Examen des prémisses d’un Dieu bon et personnel, mené par des agents d’IA qui se contredisent sous l’arbitrage d’un auteur humain. Aucune conclusion n’est fixée d’avance.', en: 'An examination of the premises for a good, personal God, carried out by AI agents that argue with each other under a human author’s arbitration. No conclusion is set in advance.' },
+    color: '#a78bfa', link: 'https://etienne-bernoux.github.io/question-de-dieu/', img: '',
+    tip: { fr: 'Question de Dieu', en: 'Question de Dieu' },
   },
 
   // ── ATELIER ──
@@ -115,6 +139,22 @@ export const POIS = Object.freeze([
     desc: { fr: 'Tout ce qui se répare, s’améliore, se construit à la main.', en: 'Anything that can be fixed, improved, or built by hand.' },
     color: '#34d399', link: '', img: '',
     tip: { fr: 'Bricolage', en: 'DIY' },
+  },
+  {
+    id: 'homeassistant', zone: 'atelier', top: 84, left: 64,
+    name: { fr: 'Home Assistant', en: 'Home Assistant' },
+    ctx: { fr: 'domotique · solaire · 2026', en: 'home automation · solar · 2026' },
+    desc: { fr: 'La maison en configuration versionnée : production solaire, batterie virtuelle, chauffage et rentabilité. Chaque automatisation a son scénario de test, et rien ne part sur le Pi qui ne soit dans main.', en: 'The house as versioned configuration: solar output, virtual battery, heating and payback. Every automation has its test scenario, and nothing reaches the Pi unless it is on main.' },
+    color: '#34d399', link: 'https://github.com/Etienne-Bernoux/home-assistant', img: '',
+    tip: { fr: 'Home Assistant', en: 'Home Assistant' },
+  },
+  {
+    id: 'homelab', zone: 'atelier', top: 88, left: 78,
+    name: { fr: 'Homelab', en: 'Homelab' },
+    ctx: { fr: 'proxmox · zfs · en cadrage', en: 'proxmox · zfs · in planning' },
+    desc: { fr: 'Serveur maison pour les photos, les médias et l’archive mail. Deux pools : les photos partent en sauvegarde hors-site, les films non. Et le RAID n’est pas une sauvegarde.', en: 'Home server for photos, media and the mail archive. Two pools: photos get an off-site backup, movies don’t. And RAID is not a backup.' },
+    color: '#34d399', link: '', img: '',
+    tip: { fr: 'Homelab', en: 'Homelab' },
   },
 
   // ── FAMILLE ──
