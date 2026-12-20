@@ -106,14 +106,6 @@ export const POIS = Object.freeze([
     color: '#a78bfa', link: '', img: '',
     tip: { fr: 'Drone ECE', en: 'ECE Drone' },
   },
-  {
-    id: 'questiondedieu', zone: 'spatial', top: 36, left: 64,
-    name: { fr: 'Question de Dieu', en: 'Question de Dieu' },
-    ctx: { fr: 'agents · philosophie · 2026', en: 'agents · philosophy · 2026' },
-    desc: { fr: 'Examen des prémisses d’un Dieu bon et personnel, mené par des agents d’IA qui se contredisent sous l’arbitrage d’un auteur humain. Aucune conclusion n’est fixée d’avance.', en: 'An examination of the premises for a good, personal God, carried out by AI agents that argue with each other under a human author’s arbitration. No conclusion is set in advance.' },
-    color: '#a78bfa', link: 'https://etienne-bernoux.github.io/question-de-dieu/', img: '',
-    tip: { fr: 'Question de Dieu', en: 'Question de Dieu' },
-  },
 
   // ── ATELIER ──
   {

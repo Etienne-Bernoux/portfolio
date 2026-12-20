@@ -57,6 +57,13 @@ Then('chaque lien externe porte rel noopener', async ({ page }) => {
   }
 });
 
+Then('la croix du footer pointe vers {string} en rel noopener', async ({ page }, fragment) => {
+  const croix = page.locator('footer .footer-cross');
+  await expect(croix).toHaveAttribute('href', new RegExp(fragment));
+  await expect(croix).toHaveAttribute('rel', /noopener/);
+  await expect(croix).toHaveAttribute('title', 'Fac et spera.');
+});
+
 Then('rien ne déborde horizontalement', async ({ page }) => {
   const debordement = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,

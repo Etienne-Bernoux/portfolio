@@ -566,6 +566,10 @@ footer {
   font-size: 0.7rem;
   color: var(--border);
 }
+.footer-cross {
+  color: inherit;
+  text-decoration: none;
+}
 
 /* ── Responsive ── */
 @media (max-width: 580px) {

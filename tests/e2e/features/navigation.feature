@@ -18,6 +18,10 @@ Fonctionnalité: Navigation sur le portfolio
     Étant donné que j'ouvre le portfolio
     Alors chaque lien externe porte rel noopener
 
+  Scénario: La croix du footer mène discrètement à Question de Dieu
+    Étant donné que j'ouvre le portfolio
+    Alors la croix du footer pointe vers "question-de-dieu" en rel noopener
+
   Scénario: La mise en page tient dans le viewport en desktop
     Étant donné que j'ouvre le portfolio
     Alors rien ne déborde horizontalement
