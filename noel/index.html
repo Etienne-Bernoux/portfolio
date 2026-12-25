@@ -214,11 +214,11 @@ const ROLES = [
   { id: "enfants", name: "Les enfants" }
 ];
 const GARDES = ["marion", "etienne", "faustine", "laetitia"];
-const REFRAIN = { who: GARDES, label: "Refrain, tous les gardes", sung: true, chords: true, text: "Allumer le feu, allumer le feu…" };
+const REFRAIN = { who: GARDES, label: "Refrain, tous les gardes", sung: true, chords: "feu", text: "Allumer le feu, allumer le feu…" };
 const SCENES = [
   { title: "On allume le feu", items: [
     { stage: "Marion et Etienne seuls devant la fournaise, en train de chanter. L'un des deux joue du ukulélé.", who: ["marion", "etienne"] },
-    { who: ["marion", "etienne"], label: "Marion et Etienne", sung: true, chords: true, text: "Allumer le feu, allumer le feu, et faites brûler tous ces enfants qui aiment Dieu !" },
+    { who: ["marion", "etienne"], label: "Marion et Etienne", sung: true, chords: "feu", text: "Allumer le feu, allumer le feu, et faites brûler tous ces enfants qui aiment Dieu !" },
     { who: ["marion"], label: "Marion", text: "Ça chauffe bien, là ?" },
     { who: ["etienne"], label: "Etienne", text: "Sept fois soixante-dix fois plus chaud que d'habitude." }
   ]},
@@ -228,7 +228,7 @@ const SCENES = [
     { who: ["marion"], label: "Marion", text: "« Le roi Nabuchodonosor fit une statue d'or, haute de soixante coudées et large de six coudées. »" },
     { who: ["etienne"], label: "Etienne", text: "« Quiconque ne se prosternera pas et n'adorera pas sera jeté à l'instant même au milieu d'une fournaise ardente. »" },
     { who: ["marion"], label: "Marion", text: "Et ces enfants-là ont refusé." },
-    { who: ["laetitia"], label: "Laetitia", sung: true, text: "Ils vont passer un sale quart d'heuuure…" }
+    { who: ["laetitia"], label: "Laetitia", sung: true, chords: "cath", text: "(sur l'air de « Il est venu le temps des cathédrales ») Ils vont passer un sale quart d'heuuure…" }
   ]},
   { title: "Les enfants au feu", items: [
     { stage: "Ambroise, Aimée et Anatole entrent au milieu. Ils ne brûlent pas : ils se mettent à danser. Un garde joue du ukulélé.", who: ["enfants"] },
@@ -262,7 +262,7 @@ const SCENES = [
     { who: ["marion"], label: "Marion", text: "Oh là là, j'ai fait un de ces rêves…" },
     { who: ["etienne"], label: "Etienne", text: "Moi aussi ! Il faisait chaud, on flottait…" },
     { who: ["faustine"], label: "Faustine", text: "Normal : on baigne dans le liquide amniotique." },
-    { who: GARDES, label: "Tous les gardes", sung: true, text: "(sur l'air de « Il est venu le temps des cathédrales ») On est des quadruplééés !" }
+    { who: GARDES, label: "Tous les gardes", sung: true, chords: "cath", text: "(sur l'air de « Il est venu le temps des cathédrales ») On est des quadruplééés !" }
   ]}
 ];
 
@@ -300,7 +300,7 @@ SCENES.forEach((scene, i) => {
     if (item.sung) {
       p.tabIndex = 0;
       p.setAttribute("role", "button");
-      p.dataset.chords = item.chords ? "1" : "";
+      p.dataset.chords = item.chords || "";
     }
     s.append(p);
   });
@@ -310,10 +310,16 @@ SCENES.forEach((scene, i) => {
 const chords = el("section", "scene chords");
 const ch = el("h2");
 ch.append(el("small", null, "Ukulélé"), "Les accords du refrain");
-const CHORDS = [["Lam (Am)", "2 0 0 0"], ["Do (C)", "0 0 0 3"], ["Ré (D)", "2 2 2 0"], ["Fa (F)", "2 0 1 0"], ["Sol (G)", "0 2 3 2"]];
+const CHORD_SETS = {
+  feu: { title: "Allumer le feu", chords: [["Lam (Am)", "2 0 0 0"], ["Do (C)", "0 0 0 3"], ["Ré (D)", "2 2 2 0"], ["Fa (F)", "2 0 1 0"], ["Sol (G)", "0 2 3 2"]] },
+  cath: { title: "Air des cathédrales", chords: [["Lam (Am)", "2 0 0 0"], ["Ré (D)", "2 2 2 0"], ["Sol (G)", "0 2 3 2"], ["Do (C)", "0 0 0 3"]] }
+};
 const dl = el("dl");
-CHORDS.forEach(([n, f]) => dl.append(el("dt", null, n), el("dd", null, f)));
-chords.append(ch, dl, el("p", null, "Dans l'ordre : Lam, Do, Ré, Fa, Sol. Cases dans l'ordre des cordes Sol, Do, Mi, La ; 0 = corde à vide."));
+CHORD_SETS.feu.chords.forEach(([n, f]) => dl.append(el("dt", null, n), el("dd", null, f)));
+chords.append(ch, dl,
+  el("p", null, "Allumer le feu, dans l'ordre : Lam, Do, Ré, Fa, Sol."),
+  el("p", null, "Air des cathédrales (sale quart d'heure, quadruplés), dans l'ordre : Lam, Ré, Sol, Do."),
+  el("p", null, "Cases dans l'ordre des cordes Sol, Do, Mi, La ; 0 = corde à vide."));
 script.append(chords);
 
 const sheet = el("div", "sheet");
@@ -334,9 +340,10 @@ function openSheet(cue) {
   closeSheet();
   sheetInner.replaceChildren();
   if (cue.dataset.chords) {
-    sheetInner.append(el("p", "cap", "Accords, dans l'ordre"));
+    const set = CHORD_SETS[cue.dataset.chords];
+    sheetInner.append(el("p", "cap", set.title + ", dans l'ordre"));
     const row = el("div", "row");
-    CHORDS.forEach(([n, f]) => {
+    set.chords.forEach(([n, f]) => {
       const c = el("div", "chord");
       c.append(el("b", null, n.split(" ")[0]), el("span", null, f.replace(/ /g, "")));
       row.append(c);
