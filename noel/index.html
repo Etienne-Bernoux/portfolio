@@ -240,7 +240,7 @@ const SCENES = [
     { who: ["marion"], label: "Marion", text: "Oh là là, j'ai fait un de ces rêves…" },
     { who: ["etienne"], label: "Etienne", text: "Moi aussi ! Il faisait chaud, on flottait…" },
     { who: ["faustine"], label: "Faustine", text: "Normal : on baigne dans le liquide amniotique." },
-    { who: ["laetitia"], label: "Laetitia", sung: true, text: "On est des quadruplééés !" }
+    { who: GARDES, label: "Tous les gardes", sung: true, text: "(sur l'air de « Il est venu le temps des cathédrales ») On est des quadruplééés !" }
   ]}
 ];
 
@@ -284,8 +284,8 @@ const chords = el("section", "scene chords");
 const ch = el("h2");
 ch.append(el("small", null, "Ukulélé"), "Les accords du refrain");
 const dl = el("dl");
-[["Sim (Bm)", "4 2 2 2"], ["Sol (G)", "0 2 3 2"], ["La (A)", "2 1 0 0"]].forEach(([n, f]) => dl.append(el("dt", null, n), el("dd", null, f)));
-chords.append(ch, dl, el("p", null, "Accords proposés, à vérifier à l'oreille. Cases dans l'ordre des cordes Sol, Do, Mi, La ; 0 = corde à vide."));
+[["Lam (Am)", "2 0 0 0"], ["Do (C)", "0 0 0 3"], ["Ré (D)", "2 2 2 0"], ["Fa (F)", "2 0 1 0"], ["Sol (G)", "0 2 3 2"]].forEach(([n, f]) => dl.append(el("dt", null, n), el("dd", null, f)));
+chords.append(ch, dl, el("p", null, "Dans l'ordre : Lam, Do, Ré, Fa, Sol. Cases dans l'ordre des cordes Sol, Do, Mi, La ; 0 = corde à vide."));
 script.append(chords);
 
 const rolesBox = document.getElementById("roles");
