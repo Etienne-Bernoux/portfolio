@@ -165,13 +165,35 @@ h2 small {
 .chords dt { font-weight: 700; }
 .chords dd { margin: 0; font-variant-numeric: tabular-nums; letter-spacing: .15em; }
 .chords p { margin: 0; color: var(--muted); font-size: 15px; }
+.cue.is-sung { cursor: pointer; }
+.cue.is-sung.open { outline: 2px solid var(--ember); outline-offset: 1px; }
+.cue.is-sung:focus-visible { outline: 3px solid var(--ember); outline-offset: 2px; }
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, .25);
+}
+.sheet[hidden] { display: none; }
+.sheet .inner { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+.sheet .cap { margin: 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+.sheet .row { display: flex; gap: 6px; }
+.sheet .chord { flex: 1 1 0; min-width: 0; text-align: center; border: 1px solid currentColor; border-radius: 10px; padding: 6px 2px; }
+.sheet .chord b { display: block; font-family: var(--display); font-size: 20px; line-height: 1.1; }
+.sheet .chord span { display: block; font-size: 14px; font-variant-numeric: tabular-nums; letter-spacing: .12em; opacity: .85; }
+.sheet .none { margin: 0; font-size: 16px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <h1>La fournaise, <span>le texte</span></h1>
-    <p class="lede">Spectacle de Noël en six scènes, 3 à 5 minutes. Touche ton rôle : tes répliques passent en jaune.</p>
+    <p class="lede">Spectacle de Noël en six scènes, 3 à 5 minutes. Touche ton rôle : tes répliques passent en jaune. Touche une réplique chantée : ses accords s'affichent en bas, et s'effacent dès que tu fais défiler.</p>
   </header>
 </div>
 <div class="picker">
@@ -192,11 +214,11 @@ const ROLES = [
   { id: "enfants", name: "Les enfants" }
 ];
 const GARDES = ["marion", "etienne", "faustine", "laetitia"];
-const REFRAIN = { who: GARDES, label: "Refrain, tous les gardes", sung: true, text: "Allumer le feu, allumer le feu…" };
+const REFRAIN = { who: GARDES, label: "Refrain, tous les gardes", sung: true, chords: true, text: "Allumer le feu, allumer le feu…" };
 const SCENES = [
   { title: "On allume le feu", items: [
     { stage: "Marion et Etienne seuls devant la fournaise, en train de chanter. L'un des deux joue du ukulélé.", who: ["marion", "etienne"] },
-    { who: ["marion", "etienne"], label: "Marion et Etienne", sung: true, text: "Allumer le feu, allumer le feu, et faites brûler tous ces enfants qui aiment Dieu !" },
+    { who: ["marion", "etienne"], label: "Marion et Etienne", sung: true, chords: true, text: "Allumer le feu, allumer le feu, et faites brûler tous ces enfants qui aiment Dieu !" },
     { who: ["marion"], label: "Marion", text: "Ça chauffe bien, là ?" },
     { who: ["etienne"], label: "Etienne", text: "Sept fois soixante-dix fois plus chaud que d'habitude." }
   ]},
@@ -275,6 +297,11 @@ SCENES.forEach((scene, i) => {
       say.append(part.startsWith("(") ? el("em", "aside", part) : part);
     });
     p.append(who, say);
+    if (item.sung) {
+      p.tabIndex = 0;
+      p.setAttribute("role", "button");
+      p.dataset.chords = item.chords ? "1" : "";
+    }
     s.append(p);
   });
   script.append(s);
@@ -283,10 +310,65 @@ SCENES.forEach((scene, i) => {
 const chords = el("section", "scene chords");
 const ch = el("h2");
 ch.append(el("small", null, "Ukulélé"), "Les accords du refrain");
+const CHORDS = [["Lam (Am)", "2 0 0 0"], ["Do (C)", "0 0 0 3"], ["Ré (D)", "2 2 2 0"], ["Fa (F)", "2 0 1 0"], ["Sol (G)", "0 2 3 2"]];
 const dl = el("dl");
-[["Lam (Am)", "2 0 0 0"], ["Do (C)", "0 0 0 3"], ["Ré (D)", "2 2 2 0"], ["Fa (F)", "2 0 1 0"], ["Sol (G)", "0 2 3 2"]].forEach(([n, f]) => dl.append(el("dt", null, n), el("dd", null, f)));
+CHORDS.forEach(([n, f]) => dl.append(el("dt", null, n), el("dd", null, f)));
 chords.append(ch, dl, el("p", null, "Dans l'ordre : Lam, Do, Ré, Fa, Sol. Cases dans l'ordre des cordes Sol, Do, Mi, La ; 0 = corde à vide."));
 script.append(chords);
+
+const sheet = el("div", "sheet");
+sheet.hidden = true;
+sheet.setAttribute("aria-live", "polite");
+const sheetInner = el("div", "inner");
+sheet.append(sheetInner);
+document.body.append(sheet);
+let openCue = null;
+let openAt = 0;
+function closeSheet() {
+  if (!openCue) return;
+  openCue.classList.remove("open");
+  openCue = null;
+  sheet.hidden = true;
+}
+function openSheet(cue) {
+  closeSheet();
+  sheetInner.replaceChildren();
+  if (cue.dataset.chords) {
+    sheetInner.append(el("p", "cap", "Accords, dans l'ordre"));
+    const row = el("div", "row");
+    CHORDS.forEach(([n, f]) => {
+      const c = el("div", "chord");
+      c.append(el("b", null, n.split(" ")[0]), el("span", null, f.replace(/ /g, "")));
+      row.append(c);
+    });
+    sheetInner.append(row);
+  } else {
+    sheetInner.append(el("p", "none", "Chanté sans accords : à la voix, air libre."));
+  }
+  cue.classList.add("open");
+  openCue = cue;
+  openAt = scrollY;
+  sheet.hidden = false;
+}
+function toggleCue(cue) {
+  if (openCue === cue) closeSheet();
+  else openSheet(cue);
+}
+script.addEventListener("click", e => {
+  const cue = e.target.closest(".cue.is-sung");
+  if (cue) toggleCue(cue);
+  else closeSheet();
+});
+script.addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const cue = e.target.closest(".cue.is-sung");
+  if (!cue) return;
+  e.preventDefault();
+  toggleCue(cue);
+});
+addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+addEventListener("scroll", () => { if (openCue && Math.abs(scrollY - openAt) > 24) closeSheet(); }, { passive: true });
+sheet.addEventListener("click", closeSheet);
 
 const rolesBox = document.getElementById("roles");
 const count = document.getElementById("count");
